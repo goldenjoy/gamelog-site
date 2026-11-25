@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliminar mi cuenta — GameLog</title>
+<meta name="description" content="Cómo eliminar tu cuenta y tus datos en la aplicación GameLog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="logo">G</div>
+    <span class="brand">Game<b>Log</b></span>
+  </header>
+
+  <div class="lang-switch" role="group" aria-label="Idioma / Language">
+    <button data-set-lang="es" class="active">Español</button>
+    <button data-set-lang="en">English</button>
+  </div>
+
+  <!-- ESPAÑOL -->
+  <section data-lang="es">
+    <h1>Eliminar mi cuenta y mis datos</h1>
+    <p class="updated">Aplicación: GameLog · Desarrollador: goldenjoy</p>
+
+    <p>Puedes eliminar tu cuenta de GameLog y todos tus datos directamente desde la app, en cualquier momento.</p>
+
+    <h2>Desde la aplicación</h2>
+    <ol class="steps">
+      <li>Abre <strong>GameLog</strong> e inicia sesión.</li>
+      <li>Ve a la pestaña <strong>Perfil</strong>.</li>
+      <li>En "Preferencias rápidas", pulsa <strong>Eliminar cuenta</strong>.</li>
+      <li>Para confirmar, escribe <code>ELIMINAR</code> y pulsa <strong>Eliminar cuenta</strong>.</li>
+    </ol>
+
+    <div class="card">
+      <h3 style="margin-top:0">Qué se elimina</h3>
+      <p>La eliminación es <strong>inmediata, permanente e irreversible</strong>. Se borran:</p>
+      <ul>
+        <li>Tu perfil y tus datos de acceso (cuenta).</li>
+        <li>Todos tus juegos registrados (título, plataforma, año, calificación y reseña).</li>
+        <li>Todo tu contenido multimedia (portadas, fotos y videos).</li>
+        <li>El historial usado por las funciones de IA.</li>
+      </ul>
+      <p class="muted">No conservamos copias de tus datos tras la eliminación.</p>
+    </div>
+
+    <h2>¿No puedes acceder a la app?</h2>
+    <p>Si no puedes iniciar sesión, escríbenos desde el <strong>correo de tu cuenta</strong> a
+       <a href="mailto:santiago.michael.es@gmail.com?subject=Eliminar%20mi%20cuenta%20de%20GameLog">santiago.michael.es@gmail.com</a>
+       con el asunto "Eliminar mi cuenta". Procesaremos la solicitud en un plazo máximo de <strong>30 días</strong>.</p>
+  </section>
+
+  <!-- ENGLISH -->
+  <section data-lang="en" hidden>
+    <h1>Delete my account and data</h1>
+    <p class="updated">App: GameLog · Developer: goldenjoy</p>
+
+    <p>You can delete your GameLog account and all your data directly from the app, at any time.</p>
+
+    <h2>From the app</h2>
+    <ol class="steps">
+      <li>Open <strong>GameLog</strong> and sign in.</li>
+      <li>Go to the <strong>Profile</strong> tab.</li>
+      <li>Under "Quick preferences", tap <strong>Delete account</strong>.</li>
+      <li>To confirm, type <code>ELIMINAR</code> and tap <strong>Delete account</strong>.</li>
+    </ol>
+
+    <div class="card">
+      <h3 style="margin-top:0">What gets deleted</h3>
+      <p>Deletion is <strong>immediate, permanent and irreversible</strong>. We erase:</p>
+      <ul>
+        <li>Your profile and login account.</li>
+        <li>All your logged games (title, platform, year, rating and review).</li>
+        <li>All your media (covers, photos and videos).</li>
+        <li>The history used by the AI features.</li>
+      </ul>
+      <p class="muted">We keep no copies of your data after deletion.</p>
+    </div>
+
+    <h2>Can't access the app?</h2>
+    <p>If you can't sign in, email us from your <strong>account email</strong> to
+       <a href="mailto:santiago.michael.es@gmail.com?subject=Delete%20my%20GameLog%20account">santiago.michael.es@gmail.com</a>
+       with the subject "Delete my account". We will process the request within <strong>30 days</strong>.</p>
+  </section>
+
+  <footer class="site">
+    GameLog · <a href="index.html">Inicio</a> · <a href="privacidad.html">Privacidad</a>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('[data-set-lang]');
+    function setLang(lang) {
+      document.querySelectorAll('[data-lang]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-lang') !== lang;
+      });
+      buttons.forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-set-lang') === lang);
+      });
+      document.documentElement.lang = lang;
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+    });
+    setLang((navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es');
+  })();
+</script>
+</body>
+</html>
